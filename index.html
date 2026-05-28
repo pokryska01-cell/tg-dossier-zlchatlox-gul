@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Досье: Гуль из «лохи и нищеброды»</title>
+<style>
+  :root {
+    --bg: #05090f;
+    --bg2: #0a1018;
+    --card: #0d1520;
+    --card2: #111d2a;
+    --line: #1a2a3a;
+    --ink: #d6e8f5;
+    --dim: #7a9bb5;
+    --faint: #3a5570;
+    --cyan: #00d4ff;
+    --cyan2: rgba(0,212,255,0.08);
+    --yellow: #ffd45e;
+    --yellow2: rgba(255,212,94,0.10);
+    --green: #3bff8a;
+    --radius: 14px;
+    --maxw: 900px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* ── Плавающие рыбы фоновый эффект ── */
+  .fish-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+    opacity: 0.04;
+  }
+  .fish-bg span {
+    position: absolute;
+    font-size: 2.5rem;
+    animation: floatfish linear infinite;
+  }
+  .fish-bg span:nth-child(1) { top: 10%; animation-duration: 32s; animation-delay: 0s; }
+  .fish-bg span:nth-child(2) { top: 35%; animation-duration: 48s; animation-delay: -12s; }
+  .fish-bg span:nth-child(3) { top: 60%; animation-duration: 38s; animation-delay: -7s; }
+  .fish-bg span:nth-child(4) { top: 80%; animation-duration: 55s; animation-delay: -25s; }
+  .fish-bg span:nth-child(5) { top: 50%; animation-duration: 29s; animation-delay: -18s; }
+  @keyframes floatfish {
+    from { transform: translateX(-10vw) scaleX(-1); }
+    to   { transform: translateX(110vw) scaleX(-1); }
+  }
+
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+
+  /* ── Hero ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 0 60px;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -24px; right: -24px; bottom: 0;
+    background: radial-gradient(ellipse 70% 50% at 50% 40%, rgba(0,212,255,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .kicker {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .kicker::before { content: ''; display: block; width: 30px; height: 1px; background: var(--cyan); }
+  h1 {
+    font-size: clamp(36px, 7vw, 68px);
+    line-height: 1.05;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    background: linear-gradient(135deg, #fff 30%, var(--cyan) 70%, var(--yellow) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 18px;
+  }
+  .tagline {
+    font-size: clamp(16px, 2.2vw, 20px);
+    color: var(--dim);
+    max-width: 520px;
+    margin-bottom: 40px;
+  }
+  .hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .hstat {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .hstat .n {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--cyan);
+    line-height: 1;
+  }
+  .hstat .l {
+    font-size: 12px;
+    color: var(--dim);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── Section ── */
+  section { padding: 64px 0; border-bottom: 1px solid var(--line); }
+  section:last-child { border-bottom: none; }
+  .sec-label {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 10px;
+  }
+  h2 {
+    font-size: clamp(22px, 3.5vw, 30px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 28px;
+    color: #fff;
+  }
+  p { color: var(--dim); margin-bottom: 14px; }
+  p strong { color: var(--ink); }
+
+  /* ── Cards ── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+
+  /* ── Stat tiles ── */
+  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 14px; margin-bottom: 32px; }
+  .tile {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px;
+    text-align: center;
+    transition: border-color .2s;
+  }
+  .tile:hover { border-color: var(--cyan); }
+  .tile .big { font-size: 32px; font-weight: 800; color: var(--yellow); line-height: 1; margin-bottom: 6px; }
+  .tile .lab { font-size: 12px; color: var(--dim); }
+
+  /* ── Лексикон chips ── */
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .chip {
+    background: var(--card2);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 13px;
+    color: var(--ink);
+    cursor: default;
+    transition: all .15s;
+  }
+  .chip:hover { background: var(--cyan2); border-color: var(--cyan); color: var(--cyan); }
+  .chip.em { background: rgba(255,212,94,0.07); border-color: rgba(255,212,94,0.3); color: var(--yellow); }
+  .chip.fish { background: rgba(59,255,138,0.06); border-color: rgba(59,255,138,0.25); color: var(--green); }
+
+  /* ── Цитаты ── */
+  .quote {
+    background: var(--card);
+    border-left: 3px solid var(--cyan);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 16px 20px 16px 22px;
+    margin-bottom: 14px;
+    position: relative;
+  }
+  .quote .text { color: var(--ink); font-size: 15px; margin-bottom: 6px; line-height: 1.5; }
+  .quote .meta { font-size: 11px; color: var(--faint); letter-spacing: 0.05em; }
+  .quote.yellow { border-left-color: var(--yellow); }
+  .quote.green { border-left-color: var(--green); }
+
+  /* ── Персонажи ── */
+  .char-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .char-card .char-name { font-size: 17px; font-weight: 700; color: #fff; }
+  .char-card .char-role { font-size: 12px; color: var(--cyan); text-transform: uppercase; letter-spacing: 0.08em; }
+  .char-card .char-desc { font-size: 14px; color: var(--dim); line-height: 1.5; }
+
+  /* ── Активность — барчарт ── */
+  .bar-wrap { display: flex; align-items: flex-end; gap: 3px; height: 80px; margin-bottom: 10px; }
+  .bar-wrap .b {
+    flex: 1;
+    background: var(--cyan);
+    border-radius: 3px 3px 0 0;
+    opacity: 0.75;
+    transition: opacity .15s;
+    min-width: 0;
+  }
+  .bar-wrap .b:hover { opacity: 1; }
+  .bar-labels { display: flex; gap: 3px; }
+  .bar-labels span { flex: 1; text-align: center; font-size: 10px; color: var(--faint); min-width: 0; }
+  .bar-labels span.peak { color: var(--yellow); font-weight: 700; }
+
+  /* ── Стиль ── */
+  .style-item { display: flex; gap: 16px; margin-bottom: 16px; align-items: flex-start; }
+  .style-icon { font-size: 22px; flex-shrink: 0; margin-top: 2px; }
+  .style-body .title { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .style-body .desc { font-size: 14px; color: var(--dim); }
+
+  /* ── Вердикт ── */
+  .verdict {
+    background: linear-gradient(135deg, var(--card) 0%, rgba(0,212,255,0.05) 100%);
+    border: 1px solid var(--cyan);
+    border-radius: var(--radius);
+    padding: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .verdict::after {
+    content: '🎣';
+    position: absolute;
+    right: 24px;
+    top: 24px;
+    font-size: 48px;
+    opacity: 0.12;
+  }
+  .verdict p { font-size: 16px; color: var(--ink); margin-bottom: 12px; }
+
+  /* ── Футер ── */
+  footer { padding: 40px 0; text-align: center; }
+  footer p { font-size: 12px; color: var(--faint); }
+
+  /* ── Рыбалка-прогресс ── */
+  .fish-progress {
+    background: var(--card2);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+  .fish-progress .label { font-size: 13px; color: var(--dim); margin-bottom: 8px; }
+  .fish-progress .bar-line { background: var(--line); border-radius: 4px; height: 8px; overflow: hidden; }
+  .fish-progress .bar-fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--cyan), var(--green)); }
+
+  @media (max-width: 600px) {
+    .card-grid, .tiles { grid-template-columns: 1fr 1fr; }
+    h1 { font-size: 36px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Плавающие рыбы -->
+<div class="fish-bg">
+  <span>🐟</span><span>🎣</span><span>🐠</span><span>🦈</span><span>🐡</span>
+</div>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="kicker">Досье · Чат «лохи и нищеброды»</div>
+    <h1>Гуль, рыбак<br>и кидан альтушек</h1>
+    <p class="tagline">Хаотичный завсегдатай чата, профессиональный рыболов в @shmalala_bot и летописец похождений покрышки — в 9 531 сообщении за 5 месяцев.</p>
+    <div class="hero-stats">
+      <div class="hstat"><span class="n">9 531</span><span class="l">сообщений</span></div>
+      <div class="hstat"><span class="n">167 дней</span><span class="l">в эфире</span></div>
+      <div class="hstat"><span class="n">57 / день</span><span class="l">средний темп</span></div>
+      <div class="hstat"><span class="n">24.8 зн.</span><span class="l">длина реплики</span></div>
+      <div class="hstat"><span class="n">45%</span><span class="l">ответы другим</span></div>
+      <div class="hstat"><span class="n">21–23 ч.</span><span class="l">пик активности</span></div>
+    </div>
+  </header>
+
+  <!-- ПОРТРЕТ -->
+  <section id="portrait">
+    <p class="sec-label">01 · Портрет</p>
+    <h2>Кто это такой</h2>
+    <div class="card">
+      <p>Молодой украинец — судя по упоминанию отключений света, «кропивписьком», «орешника» и «ТЦК», живущий в подзарядном режиме военного времени. Пишет исключительно по-русски, изредка вставляя украинские слова. В чате с декабря 2025, сразу вошёл в режим наблюдателя-провокатора: собирает сплетни о «покрышке», опекает «pisipisipipi» и гоняется за рыбой в боте.</p>
+      <p>По темпу и содержанию — <strong>подросток или молодой человек</strong>. Ходит на тренировки, видит альтушек у ТЦ, застревает на детских площадках «модифицировать сигаретку». Не злобный — скорее хаотично любопытный: задаёт вопросы про беременность, анатомию и советский союз одинаково искренне.</p>
+      <p>Самоопределение в чате: <strong>«я гуль»</strong>, <strong>«я подружка какалины»</strong>, <strong>«я самый адекватный»</strong>. Три роли, три грани одного человека.</p>
+    </div>
+  </section>
+
+  <!-- РЫБАЛКА -->
+  <section id="fishing">
+    <p class="sec-label">02 · Главная деятельность</p>
+    <h2>Рыбалка — это не хобби, это ритуал</h2>
+    <p>Слово <strong>«шма»</strong> встречается <strong>1 853 раза</strong> — это больше любого другого слова в словаре. Из 9 531 сообщения несколько тысяч — команды боту @shmalala_bot. Рыбацкая сессия выглядит как точный алгоритм:</p>
+
+    <div class="fish-progress">
+      <p class="label">🐟 Шма, рыбалка × N (пока не кончится энергия)</p>
+      <div class="bar-line"><div class="bar-fill" style="width:100%"></div></div>
+    </div>
+    <div class="fish-progress">
+      <p class="label">🪤 Шма, поставь ловушку + ждать несколько часов</p>
+      <div class="bar-line"><div class="bar-fill" style="width:65%"></div></div>
+    </div>
+    <div class="fish-progress">
+      <p class="label">🏠 Шма, дом рыбака → Шма, повысить уровень рыбака</p>
+      <div class="bar-line"><div class="bar-fill" style="width:45%"></div></div>
+    </div>
+    <div class="fish-progress">
+      <p class="label">🎁 Шма, бонус рыбака → Шма, получить бонусы</p>
+      <div class="bar-line"><div class="bar-fill" style="width:30%"></div></div>
+    </div>
+    <div class="fish-progress">
+      <p class="label">🏆 Шма, топ рыбаков (проверить позицию в рейтинге)</p>
+      <div class="bar-line"><div class="bar-fill" style="width:18%"></div></div>
+    </div>
+
+    <div class="tiles">
+      <div class="tile"><div class="big">1 853</div><div class="lab">раз слово «шма»</div></div>
+      <div class="tile"><div class="big">1 195</div><div class="lab">раз слово «рыбалка»</div></div>
+      <div class="tile"><div class="big">83</div><div class="lab">раз «рыбатское событие»</div></div>
+      <div class="tile"><div class="big">85</div><div class="lab">раз слово «бонус»</div></div>
+    </div>
+
+    <div class="quote green">
+      <p class="text">«жееесть я какалину обогнал» <br>«ура мы с какалиной в топ 5»<br>«у меня собака ебаная 120 монет стащила — откатился в прогрессе»</p>
+      <p class="meta">декабрь 2025 — январь 2026 · реальные цитаты про рыбацкий рейтинг</p>
+    </div>
+  </section>
+
+  <!-- ЛИЦА ЧАТА -->
+  <section id="cast">
+    <p class="sec-label">03 · Пьеса в лицах</p>
+    <h2>Постоянные персонажи</h2>
+    <div class="card-grid">
+      <div class="char-card">
+        <span class="char-role">главная подружка</span>
+        <span class="char-name">@pisipisipipi</span>
+        <p class="char-desc">Основной адресат длинных сообщений и историй. Ей рассказывают про альтушек, наушник который упал под ноги девочкам, про собаку и про всё важное. Главный свидетель жизни.</p>
+      </div>
+      <div class="char-card">
+        <span class="char-role">злодей-антагонист</span>
+        <span class="char-name">покрышка (@pokrhka)</span>
+        <p class="char-desc">«Кидон альтушек», сломал мраморную плиту, погрузчик и стул. Сосал пальцы альтушкам и потом удалял сообщения. Поминается в среднем несколько раз в день. 116 упоминаний.</p>
+      </div>
+      <div class="char-card">
+        <span class="char-role">вечная тема</span>
+        <span class="char-name">какалина</span>
+        <p class="char-desc">187 упоминаний. Имя-ругательство-ласкательство-прозвище одновременно. «Мы с тобой подружки какалины» — высшая степень дружбы в этом чате.</p>
+      </div>
+      <div class="char-card">
+        <span class="char-role">имя нарицательное</span>
+        <span class="char-name">маша (31)</span>
+        <p class="char-desc">Участница чата, про которую 44 раза упоминается что ей «31 год» (хотя оказалось 30, «почти обманула»). Стала единицей измерения возраста в чате.</p>
+      </div>
+      <div class="char-card">
+        <span class="char-role">рыбацкий коллега</span>
+        <span class="char-name">сандро</span>
+        <p class="char-desc">37 упоминаний, часто в контексте рыбалки. «Шма какой Сандро котик», «шма какой сегодня рыбак сандро». Сандро — это аффилирование и симпатия одновременно.</p>
+      </div>
+      <div class="char-card">
+        <span class="char-role">загадочная фигура</span>
+        <span class="char-name">хика</span>
+        <p class="char-desc">42 упоминания. «Маленький хикка в пузике», «лил хика». Фигурирует в контексте обсуждений кто кого «обоссал» и почему «плаки плаки».</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЛЕКСИКОН -->
+  <section id="lexicon">
+    <p class="sec-label">04 · Лексикон</p>
+    <h2>Подпись — в каждом слове</h2>
+
+    <p><strong>Фирменный тик:</strong></p>
+    <div class="chips">
+      <span class="chip em">эм</span>
+      <span class="chip em">эммм</span>
+      <span class="chip em">эм ну</span>
+      <span class="chip em">эм типа</span>
+    </div>
+    <p style="font-size:13px; margin-bottom:20px">«Эм» — не мычание. Это заполнитель пауз, интонационный маркер неуверенности или перехода к новой мысли. Встречается практически в каждой длинной реплике по несколько раз. Это его голосовой почерк.</p>
+
+    <p><strong>Восклицания:</strong></p>
+    <div class="chips">
+      <span class="chip">ура</span>
+      <span class="chip">жесть</span>
+      <span class="chip">ого</span>
+      <span class="chip">афигеть</span>
+      <span class="chip">дааа</span>
+      <span class="chip">реально?</span>
+      <span class="chip">ало</span>
+      <span class="chip">умрии</span>
+      <span class="chip">чооо</span>
+      <span class="chip">жееесть</span>
+    </div>
+
+    <p style="margin-top:16px"><strong>Фауна чата:</strong></p>
+    <div class="chips">
+      <span class="chip fish">альтушка</span>
+      <span class="chip fish">какалина</span>
+      <span class="chip fish">покрышка</span>
+      <span class="chip fish">гуль</span>
+      <span class="chip fish">хика</span>
+      <span class="chip fish">кидон</span>
+      <span class="chip fish">пиупиупиу</span>
+      <span class="chip fish">нормиска</span>
+      <span class="chip fish">мужлан</span>
+      <span class="chip fish">тарелочница</span>
+    </div>
+
+    <p style="margin-top:16px"><strong>Саморепрезентация:</strong></p>
+    <div class="chips">
+      <span class="chip">я гуль</span>
+      <span class="chip">я ки-дан</span>
+      <span class="chip">я подружка какалины</span>
+      <span class="chip">я самый адекватный</span>
+      <span class="chip">я не девочка фу</span>
+      <span class="chip">я режу правду матку</span>
+    </div>
+  </section>
+
+  <!-- СТИЛЬ -->
+  <section id="style">
+    <p class="sec-label">05 · Стиль общения</p>
+    <h2>Как он пишет</h2>
+
+    <div class="style-item">
+      <span class="style-icon">⚡</span>
+      <div class="style-body">
+        <div class="title">Пулемётные серии</div>
+        <div class="desc">Одна мысль — пятнадцать сообщений по 3–5 слов. Не потому что торопится, а потому что каждое слово хочет жить отдельно. «Жееесть» — отдельное сообщение. «Ого» — отдельное. «Так» — тоже.</div>
+      </div>
+    </div>
+    <div class="style-item">
+      <span class="style-icon">🌊</span>
+      <div class="style-body">
+        <div class="title">Поток сознания без редактуры</div>
+        <div class="desc">Когда история длинная — она льётся как она есть: «эм наклюкался эм на полу валялась банка или бутылка эм не помню я её пинаю и у меня кроссовок улетает и прямо в лицо девочке ахахха». Никакой структуры, только жизнь.</div>
+      </div>
+    </div>
+    <div class="style-item">
+      <span class="style-icon">🔄</span>
+      <div class="style-body">
+        <div class="title">Навязчивые темы как лейтмотивы</div>
+        <div class="desc">Одни и те же истории прокручиваются неделями: «покрышка сосал палец», «маша 31 лет», «мраморная плита», «альтушки». Это не занудство — это нарратив. Своя мифология чата.</div>
+      </div>
+    </div>
+    <div class="style-item">
+      <span class="style-icon">❓</span>
+      <div class="style-body">
+        <div class="title">Вопросы без предупреждения</div>
+        <div class="desc">Любит неожиданные вопросы про анатомию, физиологию, советский союз, обезьян, беременность. «Матка правда сжимается?», «у девственниц же месячные не могут идти?», «а как обезьяны своих детей усыпляют?». Любопытство чистое, без лукавства.</div>
+      </div>
+    </div>
+    <div class="style-item">
+      <span class="style-icon">🤝</span>
+      <div class="style-body">
+        <div class="title">Извинения после хаоса</div>
+        <div class="desc">Если случайно задел — обязательно извинится. «Прости пожалуйста я не хотел» (кроссовок в лицо). «Все извините мне жаль я не хотел рыбачить». Хаос с совестью.</div>
+      </div>
+    </div>
+    <div class="style-item">
+      <span class="style-icon">🌙</span>
+      <div class="style-body">
+        <div class="title">Живёт ночью</div>
+        <div class="desc">Пик активности 21:00–23:00 (1 186 + 1 177 сообщений). При этом утренние сессии (7–8) не редкость — открывает чат сразу после подъёма. И всегда без звука прибегает в 6 утра на «шма, рыбалка».</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЦИТАТЫ -->
+  <section id="quotes">
+    <p class="sec-label">06 · Характерные цитаты</p>
+    <h2>Его словами</h2>
+
+    <div class="quote">
+      <p class="text">«@pisipisipipi короче прикинь я сидел в коридоре ждал эм и я захотел почухать волосы и рукой задел левый наушник он упал за шею сзади и я пытался его достать потом слышу как он упал сзади меня и там сзади проходило куча девочек эм и он упал прямо под ноги почти им эм и девочка одна вроде нормиска, я в лицо ей не смотрел, она нагнулась и подняла наушник мне в руки отдала прикинь»</p>
+      <p class="meta">15 декабря 2025 · нарративная история дня</p>
+    </div>
+
+    <div class="quote yellow">
+      <p class="text">«эм наклюкался эм на полу валялась банка или бутылка эм не помню я её пинаю и у меня кроссовок улетает и прямо в лицо девочке ахахха я начинаю говорить эм прости пожалуйста я не хотел и говорю случайно сучка прости пожалуйста сучка ахахха»</p>
+      <p class="meta">25 апреля 2026 · хроника вечеринки</p>
+    </div>
+
+    <div class="quote green">
+      <p class="text">«у меня живот в камнях, я чувствую там камни твердые а еще левая рука крутит, а еще я спать хочу немного гнило я не хочу покидать день вдруг альтушка из шкафа выйдет а я спать буду»</p>
+      <p class="meta">25 декабря 2025 01:15 · ночная экзистенция</p>
+    </div>
+
+    <div class="quote">
+      <p class="text">«шма дебилка у меня раки гниют в ловушке ало»</p>
+      <p class="meta">15 декабря 2025 · рыбацкий кризис</p>
+    </div>
+
+    <div class="quote yellow">
+      <p class="text">«я теперь на кассах всегда начинаю рассказывать какая вкусная колбаса была в советском союзе и как сталин кушал детей и у него гречка торчала из зубов»</p>
+      <p class="meta">25 апреля 2026 · социальная стратегия</p>
+    </div>
+
+    <div class="quote">
+      <p class="text">«меня могут посадить связать в бусик за то что я когда проходил мимо тц там стояла аниме девочка с подружкой и раздавали листовки на аниме фест а я смотрю на нее с бумажкой этой говорю гойда и иду дальше? и она мне кстати ответила в ответ гойда и посмеялась»</p>
+      <p class="meta">23 января 2026 · победа</p>
+    </div>
+
+    <div class="quote green">
+      <p class="text">«какалина я гнию»<br>«я гнию эм мозгами, мозги гниют 😭😭😭»</p>
+      <p class="meta">18 декабря 2025 · экзистенциальный момент</p>
+    </div>
+
+    <div class="quote">
+      <p class="text">«Предсказание для Я в Telegram:<br>Делая важный выбор сегодня, помни: лучше синица в руках, чем хуй в жопе»</p>
+      <p class="meta">19 декабря 2025 · ответ бота на запрос предсказания</p>
+    </div>
+
+    <div class="quote yellow">
+      <p class="text">«покрышка был на тусе там альтушка сосала ему палец и покрышка это полюбил и ему понравилось он писал как его это возбуждало а потом он такой говорит альтушке забирает палец свой и говорит ой извини у меня звонок братки кличут, а потом альтушка хотела отдаться покрышке она потеряла сознание от его крутости, но покрышка так ничего и не сделал, киданул альтушку»</p>
+      <p class="meta">20 декабря 2025 · детективное расследование про покрышку</p>
+    </div>
+
+    <div class="quote">
+      <p class="text">«эм я был в месте обитания альтушек возле тц эм нет там только дебилы гуляют мне все так говорят эм мы потом пошли на детскую площадку эм и там модифицировали сигаретку волшебную сделали 🥱»</p>
+      <p class="meta">25 января 2026 · пятничный вечер</p>
+    </div>
+  </section>
+
+  <!-- АКТИВНОСТЬ -->
+  <section id="activity">
+    <p class="sec-label">07 · Активность</p>
+    <h2>Когда он в сети</h2>
+
+    <p>Ниже — распределение <strong>9 531 сообщения</strong> по часам суток (UTC). Пик в 21–22 часа — типичный режим человека, который сначала делает всё остальное, а потом садится в чат.</p>
+
+    <!-- Hourly bar chart (inline CSS heights) -->
+    <div class="bar-wrap" id="hourbar">
+      <!-- Heights рассчитаны пропорционально max=1186 -->
+      <div class="b" style="height:12%" title="00:00 — 147"></div>
+      <div class="b" style="height:2%" title="01:00 — 25"></div>
+      <div class="b" style="height:0%" title="02:00 — 0"></div>
+      <div class="b" style="height:2%" title="03:00 — 18"></div>
+      <div class="b" style="height:0%" title="04:00 — 0"></div>
+      <div class="b" style="height:1%" title="05:00 — 14"></div>
+      <div class="b" style="height:5%" title="06:00 — 56"></div>
+      <div class="b" style="height:14%" title="07:00 — 161"></div>
+      <div class="b" style="height:20%" title="08:00 — 240"></div>
+      <div class="b" style="height:23%" title="09:00 — 268"></div>
+      <div class="b" style="height:25%" title="10:00 — 302"></div>
+      <div class="b" style="height:47%" title="11:00 — 560"></div>
+      <div class="b" style="height:48%" title="12:00 — 572"></div>
+      <div class="b" style="height:35%" title="13:00 — 417"></div>
+      <div class="b" style="height:32%" title="14:00 — 383"></div>
+      <div class="b" style="height:37%" title="15:00 — 436"></div>
+      <div class="b" style="height:48%" title="16:00 — 573"></div>
+      <div class="b" style="height:36%" title="17:00 — 423"></div>
+      <div class="b" style="height:51%" title="18:00 — 599"></div>
+      <div class="b" style="height:45%" title="19:00 — 529"></div>
+      <div class="b" style="height:47%" title="20:00 — 555"></div>
+      <div class="b" style="height:100%; background: var(--yellow);" title="21:00 — 1186 (пик!)"></div>
+      <div class="b" style="height:99%; background: var(--yellow);" title="22:00 — 1177"></div>
+      <div class="b" style="height:75%" title="23:00 — 890"></div>
+    </div>
+    <div class="bar-labels">
+      <span>0</span><span></span><span></span><span></span><span></span><span></span>
+      <span>6</span><span></span><span></span><span></span><span></span><span></span>
+      <span>12</span><span></span><span></span><span></span><span></span><span></span>
+      <span>18</span><span></span><span></span>
+      <span class="peak">21</span><span class="peak">22</span><span></span>
+    </div>
+
+    <div class="tiles" style="margin-top:32px">
+      <div class="tile"><div class="big">Пн</div><div class="lab">1 630 сообщений — лидер</div></div>
+      <div class="tile"><div class="big">Пт</div><div class="lab">1 529 сообщений</div></div>
+      <div class="tile"><div class="big">Чт</div><div class="lab">1 467 сообщений</div></div>
+      <div class="tile"><div class="big">Сб</div><div class="lab">1 385 сообщений</div></div>
+      <div class="tile"><div class="big">Ср</div><div class="lab">1 072 — тихий день</div></div>
+      <div class="tile"><div class="big">4 324</div><div class="lab">ответов другим</div></div>
+    </div>
+
+    <div class="card" style="margin-top:8px">
+      <p><strong>Контекст:</strong> в датасете есть упоминания отключений электричества («пидоры свет отключают вечно», «щас света нет», «я вчера проспал единственные часы со светом»). Это означает, что реальная активность могла быть выше — часть сессий просто физически невозможна. То, что есть — уже внушительно.</p>
+    </div>
+  </section>
+
+  <!-- ВЕРДИКТ -->
+  <section id="verdict">
+    <p class="sec-label">08 · Вердикт</p>
+    <h2>Итоговый портрет</h2>
+    <div class="verdict">
+      <p>Это человек с <strong>живым умом и хаотичной энергией</strong>, который нашёл в групповом чате идеальную среду обитания. Он не наблюдатель — он генератор: каждый день стропит нарратив про покрышку, подбадривает подружек, рыбачит, задаёт неожиданные вопросы и искренне радуется мелочам («ура нью роки», «ураа я первый»).</p>
+      <p>Его язык — это <strong>сжатый поток сознания</strong> с фирменным «эм», где пять слов заменяют абзац. Короткие сообщения — не бедность словарного запаса, а выбор темпа: он думает вслух, в реальном времени, без черновика.</p>
+      <p>Под внешней грубоватостью — <strong>человек, которому важны люди</strong>: он замечает, когда кому-то грустно, помнит дни рождения, догоняет нефора чтобы извиниться за то, что харкнул. «Я просто не хочу конфликтовать эм с людьми может друзьями будут».</p>
+      <p>Рыбалка в боте — не просто игра. Это ритм. Структура в хаосе. 9 531 сообщений — и в половине из них звучит одно: <strong>«шма, рыбалка»</strong>. Закинул удочку. Ждёт.</p>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>🎣 Досье по сообщениям из чата «лохи и нищеброды» · 14 дек 2025 — 27 мая 2026 · 9 531 сообщение</p>
+    <p style="margin-top:6px">Сгенерировано автоматически на основе реальных текстов. Цитаты — verbatim.</p>
+  </div>
+</footer>
+
+</body>
+</html>
